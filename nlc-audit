@@ -1,0 +1,1896 @@
+Line wrap
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service or Sales Page Conversion Audit</title>
+<style>
+@font-face {
+font-family: 'Perfectly 90s Serif';
+src: url('fonts/PerfectlyNineties-Regular.woff') format('woff');
+font-weight: 400;
+font-style: normal;
+}
+@font-face {
+font-family: 'Perfectly 90s Serif';
+src: url('fonts/PerfectlyNineties-Italic.woff') format('woff');
+font-weight: 400;
+font-style: italic;
+}
+@font-face {
+font-family: 'Acumin Pro';
+src: url('fonts/acuminpro-regular.woff') format('woff');
+font-weight: 400;
+font-style: normal;
+}
+@font-face {
+font-family: 'Acumin Pro';
+src: url('fonts/acuminpro-bold.woff') format('woff');
+font-weight: 700;
+font-style: normal;
+}
+@font-face {
+font-family: 'Acumin Pro';
+src: url('fonts/acuminpro-black.woff') format('woff');
+font-weight: 900;
+font-style: normal;
+}
+</style>
+<style>
+:root {
+--bg: #F9F8F2;
+--surface: #EDECEA;
+--surface2: #E3E2DC;
+--border: #D4D0C8;
+--accent: #DBF743;
+--lime: #DBF743;
+--lilac: #DBC0FF;
+--steel: #B7BBCE;
+--orange: #FF7D39;
+--green: #1a6b3a;
+--blue: #1d4ed8;
+--text: #2E272A;
+--muted: #7a7670;
+--charcoal: #2E272A;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+background: var(--bg);
+color: var(--text);
+font-family: 'Acumin Pro', sans-serif;
+font-weight: 400;
+line-height: 1.75;
+overflow-x: hidden;
+}
+
+body::after {
+content: '';
+position: fixed;
+inset: 0;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+pointer-events: none;
+z-index: 9999;
+}
+
+
+/* ── NAV ── */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 200;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 16px 48px;
+background: var(--bg);
+border-bottom: 1px solid var(--border);
+}
+
+.nav-logos {
+display: flex;
+align-items: center;
+gap: 20px;
+}
+
+.nav-logos img { height: 28px; display: block; }
+
+.nav-logos-divider {
+width: 1px;
+height: 24px;
+background: var(--border);
+}
+
+.nav-links {
+display: flex;
+gap: 24px;
+list-style: none;
+}
+
+.nav-links a {
+color: var(--muted);
+text-decoration: none;
+font-size: 15px;
+transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--charcoal); }
+
+/* ── SIDE DOTS ── */
+.side-nav {
+position: fixed;
+right: 24px;
+top: 50%;
+transform: translateY(-50%);
+display: flex;
+flex-direction: column;
+gap: 10px;
+z-index: 100;
+}
+
+.sd {
+width: 5px; height: 5px;
+border-radius: 50%;
+background: var(--border);
+border: 1px solid var(--border);
+cursor: pointer;
+transition: all 0.3s;
+}
+
+.sd.active {
+background: var(--charcoal);
+border-color: var(--charcoal);
+transform: scale(1.8);
+}
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 100px 48px;
+position: relative;
+overflow: hidden;
+}
+
+.hero-tag {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: var(--lilac);
+border: 1.25px solid rgba(46, 39, 42, 0.15);
+padding: 6px 18px;
+border-radius: 100px;
+font-weight: 700;
+letter-spacing: -0.03em;
+font-size: 11px;
+text-transform: uppercase;
+color: var(--charcoal);
+margin-bottom: 24px;
+width: fit-content;
+animation: fadeUp 0.8s ease both;
+}
+
+.pulse {
+width: 6px; height: 6px;
+background: var(--charcoal);
+border-radius: 50%;
+animation: pulse 2s infinite;
+}
+
+.hero h1 {
+font-family: 'Perfectly 90s Serif', serif;
+font-size: clamp(36px, 6vw, 80px);
+line-height: 1.05;
+font-weight: 400;
+letter-spacing: -0.01em;
+animation: fadeUp 0.8s 0.1s ease both;
+opacity: 0;
+color: var(--charcoal);
+}
+
+.hero h1 em {
+font-family: 'Perfectly 90s Serif', serif;
+font-style: italic;
+}
+
+.hero-sub {
+margin-top: 24px;
+font-size: 16px;
+color: var(--muted);
+max-width: 560px;
+animation: fadeUp 0.8s 0.2s ease both;
+opacity: 0;
+line-height: 1.7;
+}
+
+.hero-pills {
+display: flex;
+gap: 10px;
+margin-top: 40px;
+flex-wrap: wrap;
+animation: fadeUp 0.8s 0.3s ease both;
+opacity: 0;
+}
+
+.pill {
+background: white;
+border: 1.25px solid var(--border);
+padding: 10px 24px;
+border-radius: 100px;
+font-weight: 700;
+font-size: 15px;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.25s;
+text-decoration: none;
+color: var(--text);
+letter-spacing: -0.02em;
+}
+
+.pill:hover {
+border-color: var(--charcoal);
+transform: translateY(-2px);
+}
+
+.pill span {
+color: var(--muted);
+margin-right: 6px;
+font-size: 11px;
+}
+
+/* ── HOW TO USE ── */
+.how-to-use {
+background: white;
+border: 1.25px solid var(--border);
+border-left: 3px solid var(--lilac);
+padding: 24px 30px;
+margin-bottom: 48px;
+display: flex;
+align-items: flex-start;
+gap: 20px;
+}
+
+.htu-icon {
+font-size: 20px;
+flex-shrink: 0;
+margin-top: 2px;
+}
+
+.htu-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.htu-text strong { color: var(--charcoal); }
+
+.htu-tags {
+display: flex;
+gap: 8px;
+margin-top: 12px;
+flex-wrap: wrap;
+}
+
+.htu-tag {
+padding: 5px 14px;
+border-radius: 100px;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+
+.htu-yes { background: var(--lime); color: var(--charcoal); }
+.htu-ko { background: var(--lilac); color: var(--charcoal); }
+.htu-no { background: var(--orange); color: var(--charcoal); }
+
+/* ── SECTIONS ── */
+.section {
+padding: 112px 48px;
+border-top: 1px solid var(--border);
+opacity: 0;
+transform: translateY(28px);
+transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.section.visible { opacity: 1; transform: translateY(0); }
+
+.sec-label {
+font-weight: 700;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+font-size: 11px;
+color: var(--muted);
+margin-bottom: 12px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.sec-label::after {
+content: '';
+width: 36px;
+height: 1px;
+background: var(--border);
+}
+
+.sec-title {
+font-family: 'Perfectly 90s Serif', serif;
+font-size: clamp(32px, 4vw, 52px);
+line-height: 1.05;
+margin-bottom: 12px;
+color: var(--charcoal);
+}
+
+.sec-title em {
+font-family: 'Perfectly 90s Serif', serif;
+font-style: italic;
+background: var(--lime);
+padding: 0 6px;
+}
+
+.sec-intro {
+color: var(--muted);
+font-size: 16px;
+max-width: 600px;
+margin-bottom: 48px;
+line-height: 1.7;
+}
+
+/* ── AUDIT ROWS ── */
+.audit-list {
+border: 1.25px solid var(--border);
+background: white;
+margin-bottom: 0;
+}
+
+.audit-row {
+display: grid;
+grid-template-columns: 1fr auto;
+gap: 24px;
+align-items: center;
+padding: 24px 28px;
+border-bottom: 1px solid var(--border);
+transition: background 0.2s;
+}
+
+.audit-row:last-child { border-bottom: none; }
+.audit-row:hover { background: var(--surface); }
+
+.ar-section-tag {
+font-weight: 700;
+font-size: 10px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(--muted);
+margin-bottom: 5px;
+}
+
+.ar-question {
+font-size: 14px;
+color: var(--charcoal);
+line-height: 1.6;
+font-weight: 400;
+}
+
+.ar-toggles {
+display: flex;
+gap: 6px;
+align-items: center;
+flex-shrink: 0;
+}
+
+.tog {
+padding: 8px 16px;
+border-radius: 100px;
+border: 1.25px solid var(--border);
+background: transparent;
+font-family: 'Acumin Pro', sans-serif;
+font-weight: 700;
+font-size: 11px;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.18s;
+color: var(--muted);
+white-space: nowrap;
+}
+
+.tog:hover { border-color: var(--charcoal); color: var(--charcoal); }
+
+.tog-yes.active { background: var(--lime); border-color: var(--lime); color: var(--charcoal); }
+.tog-ko.active { background: var(--lilac); border-color: var(--lilac); color: var(--charcoal); }
+.tog-no.active { background: var(--orange); border-color: var(--orange); color: var(--charcoal); }
+
+/* ── SCORE DISPLAY ── */
+.audit-score {
+background: white;
+border: 1.25px solid var(--border);
+border-top: none;
+padding: 28px 28px 28px;
+margin-bottom: 40px;
+}
+
+.as-counts {
+display: flex;
+gap: 32px;
+margin-bottom: 20px;
+}
+
+.as-count {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.as-count-num {
+font-family: 'Perfectly 90s Serif', serif;
+font-size: 32px;
+line-height: 1;
+color: #2E272A;
+width: 52px;
+height: 52px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 8px;
+}
+
+.as-count-lbl {
+font-size: 11px;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(--muted);
+font-weight: 700;
+}
+
+.ac-yes .as-count-num { background: #DBF743; }
+.ac-ko .as-count-num { background: #DBBFFF; }
+.ac-no .as-count-num { background: var(--orange); }
+
+.as-bar-wrap {
+height: 3px;
+background: var(--border);
+margin-bottom: 20px;
+overflow: hidden;
+}
+
+.as-bar-fill {
+height: 100%;
+width: 0%;
+background: var(--lime);
+transition: width 0.5s ease, background 0.4s ease;
+}
+
+/* ── VERDICT ── */
+.verdict-box {
+border: 1.25px solid var(--border);
+background: white;
+transition: background 0.4s, border-color 0.4s;
+}
+
+.verdict-box.v-strong { background: rgba(219, 247, 67, 0.2); border-color: rgba(100, 140, 20, 0.35); }
+.verdict-box.v-mix { background: rgba(219, 192, 255, 0.2); border-color: var(--lilac); }
+.verdict-box.v-weak { background: rgba(255, 125, 57, 0.1); border-color: rgba(255,125,57,0.3); }
+
+.verdict-label {
+font-weight: 700;
+font-size: 10px;
+text-transform: uppercase;
+letter-spacing: 0.12em;
+color: var(--muted);
+padding: 14px 24px 0;
+}
+
+.verdict-inner { padding: 8px 24px 22px; }
+
+.verdict-heading {
+font-family: 'Acumin Pro', sans-serif;
+font-weight: 900;
+font-size: 17px;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+color: var(--charcoal);
+margin-bottom: 6px;
+}
+
+.verdict-sub {
+font-size: 14px;
+color: var(--muted);
+line-height: 1.7;
+}
+
+/* ── CALLOUTS ── */
+.callout {
+border: 1.25px solid var(--border);
+border-left: 3px solid var(--charcoal);
+padding: 26px 30px;
+margin: 32px 0;
+background: white;
+}
+
+.callout-title {
+font-weight: 700;
+font-size: 16px;
+color: var(--charcoal);
+letter-spacing: -0.03em;
+margin-bottom: 10px;
+}
+
+.callout p {
+font-size: 14px;
+color: #555;
+line-height: 1.85;
+}
+
+.callout strong { color: var(--charcoal); }
+
+.callout ul {
+margin-top: 10px;
+padding-left: 20px;
+}
+
+.callout ul li {
+font-size: 14px;
+color: #555;
+line-height: 1.85;
+margin-bottom: 2px;
+}
+
+.c-green {
+background: #f0fff8;
+border-color: #a8e6c8;
+border-left-color: var(--green);
+}
+
+.c-green .callout-title { color: var(--green); }
+.c-green p, .c-green li { color: #2a5a3a; }
+
+.c-note {
+background: var(--surface);
+border-color: var(--border);
+border-left-color: var(--muted);
+}
+
+.c-note .callout-title { color: var(--muted); }
+
+/* ── OVERALL RESULTS ── */
+.overall-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+margin: 40px 0;
+}
+
+.og-card {
+background: white;
+border: 1.25px solid var(--border);
+padding: 32px 28px;
+text-align: center;
+transition: background 0.4s;
+}
+
+.og-num-label {
+font-size: 11px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--muted);
+font-weight: 700;
+margin-bottom: 8px;
+}
+
+.og-score {
+font-family: 'Perfectly 90s Serif', serif;
+font-size: 64px;
+line-height: 1;
+color: var(--charcoal);
+margin-bottom: 8px;
+}
+
+.og-title {
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 0.04em;
+text-transform: uppercase;
+color: var(--muted);
+margin-bottom: 12px;
+}
+
+.og-status {
+display: inline-block;
+padding: 5px 14px;
+border-radius: 100px;
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+background: var(--surface);
+color: var(--muted);
+border: 1px solid var(--border);
+}
+
+.og-status.st-strong { background: var(--lime); color: var(--charcoal); border-color: var(--lime); }
+.og-status.st-mix { background: var(--lilac); color: var(--charcoal); border-color: var(--lilac); }
+.og-status.st-weak { background: var(--orange); color: white; border-color: var(--orange); }
+
+/* ── CTA ── */
+.cta-block {
+background: white;
+border: 1.25px solid var(--border);
+border-left: 3px solid var(--charcoal);
+padding: 40px 48px;
+margin-top: 48px;
+}
+
+.cta-eyebrow {
+font-weight: 700;
+font-size: 10px;
+text-transform: uppercase;
+letter-spacing: 0.12em;
+color: var(--muted);
+margin-bottom: 16px;
+}
+
+.cta-heading {
+font-family: 'Perfectly 90s Serif', serif;
+font-size: clamp(26px, 3vw, 38px);
+line-height: 1.1;
+color: var(--charcoal);
+margin-bottom: 20px;
+}
+
+.cta-body {
+font-size: 14px;
+color: #555;
+max-width: 580px;
+line-height: 1.85;
+margin-bottom: 20px;
+}
+
+.cta-body strong { color: var(--charcoal); }
+
+.cta-list {
+list-style: none;
+margin-bottom: 32px;
+display: flex;
+flex-direction: column;
+gap: 6px;
+max-width: 540px;
+}
+
+.cta-list li {
+font-size: 14px;
+color: #555;
+display: flex;
+align-items: flex-start;
+gap: 10px;
+line-height: 1.85;
+}
+
+.cta-list li::before {
+content: '→';
+color: var(--charcoal);
+font-weight: 700;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+.cta-btn {
+display: inline-block;
+background: var(--lime);
+color: var(--charcoal);
+text-decoration: none;
+border: none;
+border-radius: 100px;
+padding: 18px 48px;
+font-family: 'Acumin Pro', sans-serif;
+font-weight: 900;
+font-size: 13px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.cta-btn:hover {
+background: #1a1315;
+transform: translateY(-2px);
+}
+
+/* ── FOOTER ── */
+footer {
+border-top: 1px solid #3a3335;
+padding: 32px 48px;
+background: var(--charcoal);
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+footer p { font-size: 12px; color: #4a4545; }
+
+footer img { height: 24px; opacity: 0.4; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ── ROADMAP ── */
+.roadmap { margin: 48px 0; }
+
+.roadmap-heading {
+font-family: 'Perfectly 90s Serif', serif;
+font-size: clamp(24px, 3vw, 36px);
+line-height: 1.1;
+color: var(--charcoal);
+margin-bottom: 10px;
+}
+
+.roadmap-heading em {
+font-family: 'Perfectly 90s Serif', serif;
+font-style: italic;
+}
+
+.roadmap-intro {
+font-size: 15px;
+color: var(--muted);
+max-width: 540px;
+margin-bottom: 32px;
+line-height: 1.7;
+}
+
+.rm-card {
+border: 1.25px solid var(--border);
+border-left: 4px solid var(--border);
+background: white;
+margin-bottom: 2px;
+transition: border-color 0.4s;
+}
+
+.rm-card.rm-strong { border-left-color: #DBF743; }
+.rm-card.rm-mix { border-left-color: #DBBFFF; }
+.rm-card.rm-weak { border-left-color: var(--orange); }
+
+.rm-header {
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 18px 28px;
+border-bottom: 1px solid var(--border);
+}
+
+.rm-section-name {
+font-family: 'Acumin Pro', sans-serif;
+font-weight: 900;
+font-size: 17px;
+letter-spacing: 0.04em;
+text-transform: uppercase;
+color: var(--charcoal);
+flex: 1;
+}
+
+.rm-status-badge {
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+padding: 5px 14px;
+border-radius: 100px;
+background: var(--surface);
+color: var(--muted);
+border: 1px solid var(--border);
+white-space: nowrap;
+}
+
+.rm-status-badge.rms-strong { background: var(--lime); color: var(--charcoal); border-color: var(--lime); }
+.rm-status-badge.rms-mix { background: var(--lilac); color: var(--charcoal); border-color: var(--lilac); }
+.rm-status-badge.rms-weak { background: var(--orange); color: white; border-color: var(--orange); }
+
+.rm-body { padding: 24px 28px; }
+
+.rm-placeholder { font-size: 14px; color: var(--muted); font-style: italic; }
+
+.rm-advice-lead {
+font-size: 14px;
+color: var(--charcoal);
+line-height: 1.7;
+margin-bottom: 10px;
+font-weight: 500;
+}
+
+.rm-advice-sub {
+font-size: 14px;
+color: var(--muted);
+line-height: 1.7;
+margin-bottom: 16px;
+}
+
+.rm-advice-list {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 8px;
+margin-bottom: 16px;
+}
+
+.rm-advice-list li {
+font-size: 14px;
+color: #555;
+display: flex;
+align-items: flex-start;
+gap: 10px;
+line-height: 1.6;
+}
+
+.rm-advice-list li::before {
+content: '→';
+color: var(--charcoal);
+font-weight: 700;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+.rm-tip {
+margin-top: 16px;
+padding: 14px 18px;
+background: var(--surface);
+border-left: 2px solid var(--border);
+font-size: 13px;
+color: var(--muted);
+line-height: 1.7;
+}
+
+.rm-tip strong { color: var(--charcoal); }
+
+/* ── PDF BUTTON ── */
+.pdf-btn {
+display: block;
+margin-top: 32px;
+background: transparent;
+color: var(--charcoal);
+border: 1.25px solid var(--charcoal);
+padding: 16px 36px;
+border-radius: 100px;
+font-family: 'Acumin Pro', sans-serif;
+font-weight: 700;
+font-size: 12px;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+width: 100%;
+}
+
+.pdf-btn:hover {
+background: var(--charcoal);
+color: var(--lime);
+transform: translateY(-1px);
+}
+
+/* ── PRINT ── */
+#pdf-print-header { display: none; }
+
+@media print {
+@page { size: A4 portrait; margin: 8mm 10mm; }
+
+html, body {
+height: auto !important;
+overflow: visible !important;
+background: white !important;
+margin: 0 !important;
+padding: 0 !important;
+width: 100% !important;
+}
+
+*, *::before, *::after {
+-webkit-print-color-adjust: exact !important;
+print-color-adjust: exact !important;
+box-sizing: border-box !important;
+}
+
+body::after { display: none !important; }
+body > * { display: none !important; }
+
+/* Show print header */
+#pdf-print-header {
+display: block !important;
+border-bottom: 1.5px solid #2E272A;
+padding-bottom: 8px;
+margin-bottom: 10px;
+width: 100%;
+}
+
+.pdf-ph-logos {
+display: flex !important;
+align-items: center;
+gap: 12px;
+margin-bottom: 5px;
+}
+
+.pdf-ph-logos img { height: 18px !important; display: block !important; max-width: none !important; }
+.pdf-ph-divider { width: 1px; height: 16px; background: #D4D0C8; flex-shrink: 0; }
+
+.pdf-ph-title {
+font-family: 'Acumin Pro', sans-serif;
+font-weight: 700;
+font-size: 8px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: #2E272A;
+}
+
+/* Show only results section */
+#results {
+display: block !important;
+opacity: 1 !important;
+transform: none !important;
+padding: 0 !important;
+border: none !important;
+width: 100% !important;
+overflow: hidden !important;
+}
+
+/* Hide screen-only elements */
+#results .sec-label,
+#results h2.sec-title,
+#results p.sec-intro,
+#results .pdf-btn,
+#results .cta-block { display: none !important; }
+
+/* Overall grid — 3 columns, compact */
+.overall-grid {
+display: grid !important;
+grid-template-columns: repeat(3, 1fr) !important;
+gap: 2px !important;
+margin: 0 0 6px !important;
+width: 100% !important;
+}
+
+.og-card { padding: 10px 14px !important; }
+.og-num-label { font-size: 8px !important; margin-bottom: 2px !important; }
+.og-score { font-size: 32px !important; margin-bottom: 4px !important; }
+.og-title { font-size: 8px !important; margin-bottom: 6px !important; }
+.og-status { font-size: 8px !important; padding: 3px 8px !important; }
+
+/* Overall verdict */
+#overall-verdict-box { margin-bottom: 6px !important; }
+.verdict-label { padding: 8px 14px 0 !important; font-size: 8px !important; }
+.verdict-inner { padding: 4px 14px 10px !important; }
+.verdict-heading { font-size: 12px !important; margin-bottom: 3px !important; }
+.verdict-sub { font-size: 10px !important; line-height: 1.5 !important; }
+
+/* Roadmap — 3 cards side by side to save vertical space */
+.roadmap {
+display: grid !important;
+grid-template-columns: 1fr 1fr 1fr !important;
+grid-template-rows: auto auto 1fr !important;
+gap: 2px !important;
+margin: 0 !important;
+width: 100% !important;
+}
+
+.roadmap-heading {
+grid-column: 1 / -1 !important;
+font-size: 14px !important;
+margin-bottom: 2px !important;
+}
+
+.roadmap-intro {
+grid-column: 1 / -1 !important;
+font-size: 9px !important;
+margin-bottom: 6px !important;
+}
+
+.rm-card { margin-bottom: 0 !important; page-break-inside: avoid; }
+.rm-header { padding: 8px 12px !important; gap: 8px !important; }
+.rm-section-name { font-size: 11px !important; }
+.rm-status-badge { font-size: 8px !important; padding: 3px 8px !important; }
+.rm-body { padding: 10px 12px !important; }
+.rm-advice-lead { font-size: 9px !important; margin-bottom: 3px !important; line-height: 1.4 !important; }
+.rm-advice-sub { font-size: 9px !important; margin-bottom: 4px !important; line-height: 1.4 !important; }
+.rm-advice-list { gap: 3px !important; margin-bottom: 4px !important; }
+.rm-advice-list li { font-size: 9px !important; line-height: 1.4 !important; }
+.rm-tip { font-size: 8px !important; padding: 6px 8px !important; margin-top: 6px !important; line-height: 1.4 !important; }
+.rm-placeholder { font-size: 9px !important; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+nav { padding: 14px 24px; }
+.nav-links { display: none; }
+.hero { padding: 80px 24px; min-height: 100svh; }
+.section { padding: 72px 24px; }
+.side-nav { display: none; }
+
+.audit-row { grid-template-columns: 1fr; gap: 16px; }
+.ar-toggles { justify-content: flex-start; }
+
+.overall-grid { grid-template-columns: 1fr; }
+.as-counts { gap: 20px; }
+.cta-block { padding: 28px 24px; }
+footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+}
+
+@media (max-width: 480px) {
+.hero-pills { gap: 8px; }
+.pill { font-size: 13px; padding: 8px 16px; }
+.tog { padding: 7px 12px; font-size: 10px; }
+.og-score { font-size: 48px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hidden print header — only visible when printing -->
+<div id="pdf-print-header">
+<div class="pdf-ph-logos">
+<img src="images/The_Next_Level_Club_Logo_Charcoal.png" alt="The Next Level Club">
+<div class="pdf-ph-divider"></div>
+<img src="images/JORDANNECOLOGO-04.png" alt="Jordanne Co">
+</div>
+<div class="pdf-ph-title">Service or Sales Page Conversion Audit</div>
+</div>
+
+<nav>
+<div class="nav-logos">
+<img src="images/The_Next_Level_Club_Logo_Charcoal.png" alt="The Next Level Club">
+<div class="nav-logos-divider"></div>
+<img src="images/JORDANNECOLOGO-04.png" alt="Jordanne Co">
+</div>
+<ul class="nav-links">
+<li><a href="#structure">Content Structure</a></li>
+<li><a href="#messaging">Messaging</a></li>
+<li><a href="#ux">UX + Design</a></li>
+<li><a href="#results">Your Results</a></li>
+</ul>
+</nav>
+
+<div class="side-nav">
+<div class="sd active" data-t="hero"></div>
+<div class="sd" data-t="structure"></div>
+<div class="sd" data-t="messaging"></div>
+<div class="sd" data-t="ux"></div>
+<div class="sd" data-t="results"></div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+<div class="hero-tag">
+<div class="pulse"></div>
+Designing for Decisions by Jordanne Co
+</div>
+<h1>Service or Sales Page <em>Conversion</em> Audit</h1>
+<p class="hero-sub">A psychology-driven audit to assess how well your service page is guiding someone toward a confident decision to work with you. Be honest. "Kind of" is where most people sit and where the biggest opportunities usually are.</p>
+</section>
+
+
+<!-- ── SECTION 1: CONTENT STRATEGY + JOURNEY ── -->
+<section class="section" id="structure">
+<div class="sec-label">Part One</div>
+<h2 class="sec-title"><em>Content</em> Structure & Strategy</h2>
+<p class="sec-intro">This is where you assess whether your page includes everything needed to guide someone through a decision, speak to different buyer types, and ensure each section is doing its job.</p>
+
+<div class="how-to-use">
+<div class="htu-icon">◎</div>
+<div class="htu-text">
+<strong>How to use this audit:</strong> For each question, select your honest answer. "Kind of" is where most people sit and where the biggest opportunities usually are.
+<div class="htu-tags">
+<span class="htu-tag htu-yes">Yes: it's doing this well</span>
+<span class="htu-tag htu-ko">Kind of: it's there but not landing</span>
+<span class="htu-tag htu-no">No: this is missing or unclear</span>
+</div>
+</div>
+</div>
+
+<div class="audit-list" id="audit-structure">
+
+<div class="audit-row" data-section="structure" data-id="st-1">
+<div class="ar-content">
+<div class="ar-section-tag">Hero / Positioning</div>
+<div class="ar-question">Does this clearly communicate who this is for, what you do, and why it actually matters to them?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-1','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-1','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-1','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="structure" data-id="st-2">
+<div class="ar-content">
+<div class="ar-section-tag">Desires</div>
+<div class="ar-question">Does this reflect what your audience actually wants, in a way that feels specific and relevant to them?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-2','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-2','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-2','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="structure" data-id="st-3">
+<div class="ar-content">
+<div class="ar-section-tag">Pain / Current Situation</div>
+<div class="ar-question">Does this clearly describe their current struggles in a way that makes them feel seen?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-3','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-3','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-3','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="structure" data-id="st-4">
+<div class="ar-content">
+<div class="ar-section-tag">Introduction to Solution</div>
+<div class="ar-question">Does this clearly connect their problem to your specific approach or solution?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-4','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-4','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-4','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="structure" data-id="st-5">
+<div class="ar-content">
+<div class="ar-section-tag">Offer Details / Packages</div>
+<div class="ar-question">Is your offer clearly explained so it feels both valuable and easy to understand?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-5','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-5','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-5','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="structure" data-id="st-6">
+<div class="ar-content">
+<div class="ar-section-tag">Process</div>
+<div class="ar-question">Does this make it feel clear, simple, and easy to work with you?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-6','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-6','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-6','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="structure" data-id="st-7">
+<div class="ar-content">
+<div class="ar-section-tag">FAQs</div>
+<div class="ar-question">Are key objections and questions clearly addressed?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-7','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-7','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-7','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="structure" data-id="st-8">
+<div class="ar-content">
+<div class="ar-section-tag">Social Proof</div>
+<div class="ar-question">Is proof of your work included in a way that builds trust at key decision points?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-8','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-8','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-8','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="structure" data-id="st-9">
+<div class="ar-content">
+<div class="ar-section-tag">About / Credibility</div>
+<div class="ar-question">Does this build trust in you and your expertise?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-9','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-9','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-9','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="structure" data-id="st-10">
+<div class="ar-content">
+<div class="ar-section-tag">CTA</div>
+<div class="ar-question">Is it clear what to do next, and does it feel easy and genuinely exciting to take action?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('st-10','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('st-10','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('st-10','no',this)">No</button>
+</div>
+</div>
+
+</div><!-- /audit-list -->
+
+<!-- Score -->
+<div class="audit-score">
+<div class="as-counts">
+<div class="as-count ac-yes">
+<div class="as-count-num" id="structure-yes">0</div>
+<div class="as-count-lbl">Yes</div>
+</div>
+<div class="as-count ac-ko">
+<div class="as-count-num" id="structure-ko">0</div>
+<div class="as-count-lbl">Kind of</div>
+</div>
+<div class="as-count ac-no">
+<div class="as-count-num" id="structure-no">0</div>
+<div class="as-count-lbl">No</div>
+</div>
+</div>
+<div class="as-bar-wrap">
+<div class="as-bar-fill" id="structure-bar"></div>
+</div>
+<div class="verdict-box" id="structure-verdict-box">
+<div class="verdict-label">Content Structure Score</div>
+<div class="verdict-inner">
+<div class="verdict-heading" id="structure-verdict-heading">Complete the questions above</div>
+<div class="verdict-sub" id="structure-verdict-sub">Work through each section of your service page to see your result.</div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+
+<!-- ── SECTION 2: OFFER + MESSAGE POSITIONING ── -->
+<section class="section" id="messaging">
+<div class="sec-label">Part Two</div>
+<h2 class="sec-title">Offer + Message <em>Positioning</em></h2>
+<p class="sec-intro">This is where you assess whether your messaging is actually landing, and making your offer feel like the obvious choice.</p>
+
+<div class="audit-list" id="audit-messaging">
+
+<div class="audit-row" data-section="messaging" data-id="ms-1">
+<div class="ar-content">
+<div class="ar-question">Are you describing their current situation or pain in a way that feels accurate to them?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ms-1','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ms-1','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ms-1','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="messaging" data-id="ms-2">
+<div class="ar-content">
+<div class="ar-question">Does your messaging feel specific enough that someone instantly thinks "this is for me"?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ms-2','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ms-2','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ms-2','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="messaging" data-id="ms-3">
+<div class="ar-content">
+<div class="ar-question">Are you speaking to what they actually want, not just what they need?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ms-3','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ms-3','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ms-3','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="messaging" data-id="ms-4">
+<div class="ar-content">
+<div class="ar-question">Does your offer actually feel desirable, or does it just make sense on paper?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ms-4','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ms-4','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ms-4','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="messaging" data-id="ms-5">
+<div class="ar-content">
+<div class="ar-question">Does your offer or approach clearly stand out compared to other options available?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ms-5','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ms-5','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ms-5','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="messaging" data-id="ms-6">
+<div class="ar-content">
+<div class="ar-question">Does your messaging make your difference clear, and position you as the obvious choice if someone compares you to others?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ms-6','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ms-6','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ms-6','no',this)">No</button>
+</div>
+</div>
+
+</div><!-- /audit-list -->
+
+<!-- Score -->
+<div class="audit-score">
+<div class="as-counts">
+<div class="as-count ac-yes">
+<div class="as-count-num" id="messaging-yes">0</div>
+<div class="as-count-lbl">Yes</div>
+</div>
+<div class="as-count ac-ko">
+<div class="as-count-num" id="messaging-ko">0</div>
+<div class="as-count-lbl">Kind of</div>
+</div>
+<div class="as-count ac-no">
+<div class="as-count-num" id="messaging-no">0</div>
+<div class="as-count-lbl">No</div>
+</div>
+</div>
+<div class="as-bar-wrap">
+<div class="as-bar-fill" id="messaging-bar"></div>
+</div>
+<div class="verdict-box" id="messaging-verdict-box">
+<div class="verdict-label">Messaging Score</div>
+<div class="verdict-inner">
+<div class="verdict-heading" id="messaging-verdict-heading">Complete the questions above</div>
+<div class="verdict-sub" id="messaging-verdict-sub">Work through each question to see your result.</div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+
+<!-- ── SECTION 3: UX + DESIGN ── -->
+<section class="section" id="ux">
+<div class="sec-label">Part Three</div>
+<h2 class="sec-title"><em>User</em> Experience + Design</h2>
+<p class="sec-intro">This is where you assess whether your website looks polished, feels engaging, and is easy to move through, so people trust it and take action.</p>
+
+<div class="audit-list" id="audit-ux">
+
+<div class="audit-row" data-section="ux" data-id="ux-1">
+<div class="ar-content">
+<div class="ar-question">Does your website feel polished, intentional, and credible at a glance?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ux-1','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ux-1','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ux-1','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="ux" data-id="ux-2">
+<div class="ar-content">
+<div class="ar-question">Does your design feel aligned with your brand and audience at first glance, and position you how you want to be perceived?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ux-2','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ux-2','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ux-2','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="ux" data-id="ux-3">
+<div class="ar-content">
+<div class="ar-question">Would someone want to keep scrolling based on what they see alone?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ux-3','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ux-3','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ux-3','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="ux" data-id="ux-4">
+<div class="ar-content">
+<div class="ar-question">Can someone quickly find exactly what they're looking for, or where to go next, without having to think?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ux-4','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ux-4','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ux-4','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="ux" data-id="ux-5">
+<div class="ar-content">
+<div class="ar-question">Is your layout guiding them naturally from one section to the next, with clear hierarchy that makes the page feel easy to follow?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ux-5','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ux-5','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ux-5','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="ux" data-id="ux-6">
+<div class="ar-content">
+<div class="ar-question">Is your page structured in a way that makes it easy to skim and still understand what you do and why it matters?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ux-6','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ux-6','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ux-6','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="ux" data-id="ux-7">
+<div class="ar-content">
+<div class="ar-question">Is it always clear what someone should do next through strong, visible CTAs?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ux-7','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ux-7','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ux-7','no',this)">No</button>
+</div>
+</div>
+
+<div class="audit-row" data-section="ux" data-id="ux-8">
+<div class="ar-content">
+<div class="ar-question">Would someone trust your level of expertise based on your design alone?</div>
+</div>
+<div class="ar-toggles">
+<button class="tog tog-yes" onclick="setResponse('ux-8','yes',this)">Yes</button>
+<button class="tog tog-ko" onclick="setResponse('ux-8','ko',this)">Kind of</button>
+<button class="tog tog-no" onclick="setResponse('ux-8','no',this)">No</button>
+</div>
+</div>
+
+</div><!-- /audit-list -->
+
+<!-- Score -->
+<div class="audit-score">
+<div class="as-counts">
+<div class="as-count ac-yes">
+<div class="as-count-num" id="ux-yes">0</div>
+<div class="as-count-lbl">Yes</div>
+</div>
+<div class="as-count ac-ko">
+<div class="as-count-num" id="ux-ko">0</div>
+<div class="as-count-lbl">Kind of</div>
+</div>
+<div class="as-count ac-no">
+<div class="as-count-num" id="ux-no">0</div>
+<div class="as-count-lbl">No</div>
+</div>
+</div>
+<div class="as-bar-wrap">
+<div class="as-bar-fill" id="ux-bar"></div>
+</div>
+<div class="verdict-box" id="ux-verdict-box">
+<div class="verdict-label">UX Design Score</div>
+<div class="verdict-inner">
+<div class="verdict-heading" id="ux-verdict-heading">Complete the questions above</div>
+<div class="verdict-sub" id="ux-verdict-sub">Work through each question to see your result.</div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+
+<!-- ── SECTION 4: YOUR RESULTS ── -->
+<section class="section" id="results">
+<div class="sec-label">Final Reflection</div>
+<h2 class="sec-title">Your <em>Results</em></h2>
+<p class="sec-intro">This is how well your website is currently guiding someone toward a confident decision to work with you. Your results show how effectively your page is turning interest into action, and where there may be opportunities to strengthen that journey.</p>
+
+<div class="overall-grid">
+<div class="og-card" id="og-structure">
+<div class="og-num-label">Part One</div>
+<div class="og-score" id="og-structure-score">—</div>
+<div class="og-title">Content Structure</div>
+<div class="og-status" id="og-structure-status">Not started</div>
+</div>
+<div class="og-card" id="og-messaging">
+<div class="og-num-label">Part Two</div>
+<div class="og-score" id="og-messaging-score">—</div>
+<div class="og-title">Messaging</div>
+<div class="og-status" id="og-messaging-status">Not started</div>
+</div>
+<div class="og-card" id="og-ux">
+<div class="og-num-label">Part Three</div>
+<div class="og-score" id="og-ux-score">—</div>
+<div class="og-title">UX + Design</div>
+<div class="og-status" id="og-ux-status">Not started</div>
+</div>
+</div>
+
+<div class="verdict-box" id="overall-verdict-box" style="margin-top:0;">
+<div class="verdict-label">Overall</div>
+<div class="verdict-inner">
+<div class="verdict-heading" id="overall-verdict-heading">Complete all three sections</div>
+<div class="verdict-sub" id="overall-verdict-sub">Work through Parts 1–3 above to see your full picture.</div>
+</div>
+</div>
+
+<!-- Roadmap -->
+<div class="roadmap">
+<h3 class="roadmap-heading">Here's Your Roadmap to a<br><em>Conversion-Optimised Website</em></h3>
+<p class="roadmap-intro">Based on your results, here's where to focus next to strengthen your page and make it easier for the right people to say yes.</p>
+
+<div class="rm-card" id="rm-structure">
+<div class="rm-header">
+<div class="rm-section-name">Part One: Content Structure &amp; Strategy</div>
+<div class="rm-status-badge" id="rm-structure-badge">—</div>
+</div>
+<div class="rm-body" id="rm-structure-body">
+<p class="rm-placeholder">Complete Part 1 to see your roadmap for this area.</p>
+</div>
+</div>
+
+<div class="rm-card" id="rm-messaging">
+<div class="rm-header">
+<div class="rm-section-name">Part Two: Offer + Message Positioning</div>
+<div class="rm-status-badge" id="rm-messaging-badge">—</div>
+</div>
+<div class="rm-body" id="rm-messaging-body">
+<p class="rm-placeholder">Complete Part 2 to see your roadmap for this area.</p>
+</div>
+</div>
+
+<div class="rm-card" id="rm-ux">
+<div class="rm-header">
+<div class="rm-section-name">Part Three: User Experience + Design</div>
+<div class="rm-status-badge" id="rm-ux-badge">—</div>
+</div>
+<div class="rm-body" id="rm-ux-body">
+<p class="rm-placeholder">Complete Part 3 to see your roadmap for this area.</p>
+</div>
+</div>
+</div>
+
+<button class="pdf-btn" onclick="window.print()">↓ Download Your Results as PDF</button>
+
+<!-- CTA Block -->
+<div class="cta-block">
+<div class="cta-eyebrow">What Happens Next</div>
+<div class="cta-heading">Understanding what's missing is step one.</div>
+<p class="cta-body">Fixing it, and making sure everything works together, is where real results happen.</p>
+<p class="cta-body" style="margin-bottom:32px;">If you'd like support with this, Jordanne Co would love to help you create a fully strategic, conversion-focused website. Whether that looks like:</p>
+<ul class="cta-list">
+<li>Structuring your content so it actually guides the decision</li>
+<li>Messaging that connects, stands out, and converts</li>
+<li>Branding that builds trust and positions you at the right level</li>
+<li>A website experience people actually want to move through</li>
+<li>Getting more of the right people to your site through SEO</li>
+</ul>
+<p class="cta-body">All to build a website you're excited to send people to!</p>
+<a href="https://portal.jordanne.co/public/30-minute-website-chat" class="cta-btn">Book a Roadmap Call →</a>
+</div>
+
+</section>
+
+
+
+<script>
+// ── State ──
+const responses = {};
+
+const sectionConfig = {
+structure: {
+ids: ['st-1','st-2','st-3','st-4','st-5','st-6','st-7','st-8','st-9','st-10'],
+verdicts: {
+strong: { heading: 'Mostly Yes: Strong', sub: 'Yay! Your page has the right sections to clearly guide someone through the decision, building understanding, interest, and momentum toward taking action.' },
+mix: { heading: 'Mix of Yes / Kind of / No: Needs Work', sub: 'You have some of the right pieces in place, but there are gaps in the journey, meaning people may be interested but don\'t have everything they need to feel ready to move forward.' },
+weak: { heading: 'Mostly No: Major Gaps', sub: 'Your page is missing key sections needed to fully guide the decision, so people are likely dropping off before they have what they need to confidently say yes.' }
+}
+},
+messaging: {
+ids: ['ms-1','ms-2','ms-3','ms-4','ms-5','ms-6'],
+verdicts: {
+strong: { heading: 'Mostly Yes: Strong', sub: 'Yay! Your messaging is clear and landing, making your offer feel relevant, desirable, and like the obvious choice.' },
+mix: { heading: 'Mix of Yes / Kind of / No: Needs Work', sub: 'Your messaging is there, but not fully landing. While people may be interested, it\'s not creating enough connection or desire to make your offer feel like the clear choice.' },
+weak: { heading: 'Mostly No: Major Gaps', sub: 'Right now, your messaging isn\'t clearly connecting, so your offer may feel generic, unclear, or easy to overlook.' }
+}
+},
+ux: {
+ids: ['ux-1','ux-2','ux-3','ux-4','ux-5','ux-6','ux-7','ux-8'],
+verdicts: {
+strong: { heading: 'Mostly Yes: Strong', sub: 'Congrats! Your website feels polished and easy to move through, building trust and making it easy for someone to engage and take action.' },
+mix: { heading: 'Mix of Yes / Kind of / No: Needs Work', sub: 'Your website works, but there\'s friction in the experience, making it harder for someone to stay engaged or confidently move forward.' },
+weak: { heading: 'Mostly No: Major Gaps', sub: 'Right now, your website may feel unclear, outdated, or harder to navigate, creating friction that can cause people to hesitate or leave.' }
+}
+}
+};
+
+// ── Roadmap content ──
+const roadmapContent = {
+structure: {
+strong: {
+lead: 'Your page is clearly guiding someone through the decision, so the foundation is strong.',
+sub: 'From here, it\'s about refining how each section works together and making sure your messaging and design fully support the journey.',
+items: null, tip: null
+},
+weak: {
+lead: 'Right now, there are gaps in how your page is guiding the decision, so even if people are interested, they may not have everything they need to confidently move forward.',
+sub: 'Start here:',
+items: [
+'Map your page against a clear structure (Hero, Pain, Desire, Solution, Offer, Process, Proof, CTA)',
+'Make sure each section has a clear role in moving someone toward a decision',
+'Focus on guiding someone step by step, not jumping straight to selling'
+],
+tip: null
+}
+},
+messaging: {
+strong: {
+lead: 'Your messaging is landing and doing its job, making your offer feel relevant, desirable, and like the right choice.',
+sub: 'From here, it\'s about continuing to refine and deepen that connection so it consistently resonates with the right people.',
+items: null, tip: null
+},
+weak: {
+lead: 'Right now, your messaging isn\'t fully connecting, so your offer may make sense but it\'s not creating enough desire or differentiation to stand out.',
+sub: 'Start here:',
+items: [
+'Get clear on how your audience actually describes their situation and what they want',
+'Make sure your messaging reflects their words, not just your perspective',
+'Strengthen how your offer is positioned so it feels like the obvious choice'
+],
+tip: '<strong>Quick tip:</strong> Go back through your sales calls, enquiry forms, onboarding questionnaires, and testimonials. Look for the exact words your clients use, and use those directly in your messaging.'
+}
+},
+ux: {
+strong: {
+lead: 'Your website feels polished and easy to move through, building trust and making it easy for someone to engage and take action.',
+sub: 'From here, it\'s about continuing to refine the experience so it fully supports your positioning and the level you want to operate at.',
+items: null, tip: null
+},
+weak: {
+lead: 'Right now, there is friction in the experience, so even if someone is interested, they may hesitate or leave before taking action.',
+sub: 'Start here:',
+items: [
+'Simplify your layout so it\'s easy to move through without overthinking',
+'Make it obvious where to go next at every stage',
+'Use hierarchy and spacing to guide attention and reduce overwhelm'
+],
+tip: '<strong>Quick tip:</strong> If someone has to stop and figure out what to do next, that\'s usually where you\'re losing them. Your page should feel intuitive to move through.'
+}
+}
+};
+
+// ── Toggle response ──
+function setResponse(rowId, val, btn) {
+const section = btn.closest('.audit-row').dataset.section;
+
+if (responses[rowId] === val) {
+delete responses[rowId];
+btn.closest('.ar-toggles').querySelectorAll('.tog').forEach(b => b.classList.remove('active'));
+} else {
+responses[rowId] = val;
+btn.closest('.ar-toggles').querySelectorAll('.tog').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+recalc(section);
+recalcOverall();
+}
+
+// ── Recalculate one section ──
+function recalc(section) {
+const ids = sectionConfig[section].ids;
+let yes = 0, ko = 0, no = 0;
+
+ids.forEach(id => {
+const v = responses[id];
+if (v === 'yes') yes++;
+else if (v === 'ko') ko++;
+else if (v === 'no') no++;
+});
+
+const answered = yes + ko + no;
+const total = ids.length;
+const scorePct = answered > 0 ? Math.round(((yes + ko * 0.5) / answered) * 100) : 0;
+const barPct = Math.round(((yes + ko * 0.5) / total) * 100);
+const pct = scorePct;
+
+// Counts
+document.getElementById(`${section}-yes`).textContent = yes;
+document.getElementById(`${section}-ko`).textContent = ko;
+document.getElementById(`${section}-no`).textContent = no;
+
+// Bar
+const bar = document.getElementById(`${section}-bar`);
+if (answered > 0) {
+bar.style.width = `${barPct}%`;
+bar.style.background = scorePct >= 65 ? 'var(--lime)' : scorePct >= 30 ? 'var(--lilac)' : 'var(--orange)';
+} else {
+bar.style.width = '0%';
+}
+
+// Verdict
+const box = document.getElementById(`${section}-verdict-box`);
+const heading = document.getElementById(`${section}-verdict-heading`);
+const sub = document.getElementById(`${section}-verdict-sub`);
+const verdicts = sectionConfig[section].verdicts;
+
+box.className = 'verdict-box';
+
+if (answered === 0) {
+heading.textContent = 'Complete the questions above';
+sub.textContent = 'Work through each question to see your result.';
+} else {
+let level;
+if (yes >= ko + 2 && yes >= no + 2) { level = 'strong'; box.classList.add('v-strong'); }
+else if (no >= ko + 2 && no >= yes + 2) { level = 'weak'; box.classList.add('v-weak'); }
+else { level = 'mix'; box.classList.add('v-mix'); }
+heading.textContent = verdicts[level].heading;
+sub.textContent = verdicts[level].sub;
+}
+
+// Update roadmap card for this section
+updateRoadmap(section, pct, answered);
+}
+
+// ── Update roadmap card ──
+function updateRoadmap(section, pct, answered) {
+const cardEl = document.getElementById(`rm-${section}`);
+const badgeEl = document.getElementById(`rm-${section}-badge`);
+const bodyEl = document.getElementById(`rm-${section}-body`);
+if (!cardEl) return;
+
+cardEl.className = 'rm-card';
+
+if (answered === 0) {
+const partNum = { structure: '1', messaging: '2', ux: '3' }[section];
+badgeEl.textContent = '—';
+badgeEl.className = 'rm-status-badge';
+bodyEl.innerHTML = `<p class="rm-placeholder">Complete Part ${partNum} to see your roadmap for this area.</p>`;
+return;
+}
+
+// Strong = 65%+, otherwise use weak content (covers both Needs Work and Major Gaps)
+const isStrong = pct >= 65;
+const content = roadmapContent[section][isStrong ? 'strong' : 'weak'];
+
+if (pct >= 65) {
+cardEl.classList.add('rm-strong');
+badgeEl.textContent = 'Strong';
+badgeEl.className = 'rm-status-badge rms-strong';
+} else if (pct >= 30) {
+cardEl.classList.add('rm-mix');
+badgeEl.textContent = 'Needs Work';
+badgeEl.className = 'rm-status-badge rms-mix';
+} else {
+cardEl.classList.add('rm-weak');
+badgeEl.textContent = 'Major Gaps';
+badgeEl.className = 'rm-status-badge rms-weak';
+}
+
+let html = `<p class="rm-advice-lead">${content.lead}</p>`;
+html += `<p class="rm-advice-sub">${content.sub}</p>`;
+if (content.items) {
+html += '<ul class="rm-advice-list">';
+content.items.forEach(item => { html += `<li>${item}</li>`; });
+html += '</ul>';
+}
+if (content.tip) {
+html += `<div class="rm-tip">${content.tip}</div>`;
+}
+bodyEl.innerHTML = html;
+}
+
+// ── Recalculate overall ──
+function recalcOverall() {
+let totalScore = 0, totalAnswered = 0, totalItems = 0, totalYes = 0, totalNo = 0, totalKo = 0;
+
+['structure','messaging','ux'].forEach(section => {
+const ids = sectionConfig[section].ids;
+let yes = 0, ko = 0, no = 0, answered = 0;
+ids.forEach(id => {
+const v = responses[id];
+if (v === 'yes') { yes++; answered++; }
+else if (v === 'ko') { ko++; answered++; }
+else if (v === 'no') { no++; answered++; }
+});
+totalItems += ids.length;
+totalAnswered += answered;
+totalScore += (yes + ko * 0.5);
+totalYes += yes;
+totalNo += no;
+totalKo += ko;
+
+const pct = answered > 0 ? Math.round((yes + ko * 0.5) / answered * 100) : 0;
+const scoreEl = document.getElementById(`og-${section}-score`);
+const statusEl = document.getElementById(`og-${section}-status`);
+const cardEl = document.getElementById(`og-${section}`);
+
+if (answered === 0) {
+scoreEl.textContent = '—';
+statusEl.textContent = 'Not started';
+statusEl.className = 'og-status';
+cardEl.style.background = 'white';
+} else {
+scoreEl.textContent = `${pct}%`;
+if (yes >= ko + 2 && yes >= no + 2) {
+statusEl.textContent = 'Strong';
+statusEl.className = 'og-status st-strong';
+cardEl.style.background = 'rgba(219,247,67,0.15)';
+} else if (no >= ko + 2 && no >= yes + 2) {
+statusEl.textContent = 'Major Gaps';
+statusEl.className = 'og-status st-weak';
+cardEl.style.background = 'rgba(255,125,57,0.08)';
+} else {
+statusEl.textContent = 'Needs Work';
+statusEl.className = 'og-status st-mix';
+cardEl.style.background = 'rgba(219,192,255,0.15)';
+}
+}
+});
+
+// Overall verdict
+const overallBox = document.getElementById('overall-verdict-box');
+const overallHeading = document.getElementById('overall-verdict-heading');
+const overallSub = document.getElementById('overall-verdict-sub');
+overallBox.className = 'verdict-box';
+
+if (totalAnswered === 0) {
+overallHeading.textContent = 'Complete all three sections';
+overallSub.textContent = 'Work through Parts 1–3 above to see your full picture.';
+} else {
+if (totalYes >= totalKo + 2 && totalYes >= totalNo + 2) {
+overallBox.classList.add('v-strong');
+overallHeading.textContent = 'Your website is set up to convert';
+overallSub.textContent = 'Your page has a strong foundation. Structure, messaging, and design are working together to guide someone toward a confident decision. Now it\'s about getting more of the right people to it.';
+} else if (totalNo >= totalKo + 2 && totalNo >= totalYes + 2) {
+overallBox.classList.add('v-weak');
+overallHeading.textContent = 'Key pieces of the puzzle are missing';
+overallSub.textContent = 'Your page exists, but it\'s not yet set up to guide someone toward a confident decision. Understanding what\'s missing is step one. Your roadmap below shows where to start.';
+} else {
+overallBox.classList.add('v-mix');
+overallHeading.textContent = 'Your page has potential, but gaps are holding it back';
+overallSub.textContent = 'You have pieces in place, but they\'re not fully working together yet. You don\'t need to start from scratch. Your roadmap below shows exactly where to focus.';
+}
+}
+}
+
+// ── Section scroll animations ──
+const observer = new IntersectionObserver(entries => {
+entries.forEach(e => {
+if (e.isIntersecting) e.target.classList.add('visible');
+});
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+// ── Side dot navigation ──
+const sections = ['hero','structure','messaging','ux','results'];
+const dots = document.querySelectorAll('.sd');
+
+function updateDots() {
+let current = 'hero';
+sections.forEach(id => {
+const el = document.getElementById(id);
+if (el && window.scrollY >= el.offsetTop - window.innerHeight / 2) current = id;
+});
+dots.forEach(d => {
+d.classList.toggle('active', d.dataset.t === current);
+});
+}
+
+dots.forEach(d => {
+d.addEventListener('click', () => {
+const el = document.getElementById(d.dataset.t);
+if (el) el.scrollIntoView({ behavior: 'smooth' });
+});
+});
+
+window.addEventListener('scroll', updateDots, { passive: true });
+</script>
+
+</body>
+</html>
